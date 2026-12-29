@@ -1,2 +1,6 @@
 # VS Code のローカル設定(共有しない)
 .vscode/
+
+# 自動生成物
+__pycache__/
+.pytest_cache/
