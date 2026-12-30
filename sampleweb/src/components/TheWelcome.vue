@@ -6,6 +6,8 @@ import EcosystemIcon from './icons/IconEcosystem.vue'
 import CommunityIcon from './icons/IconCommunity.vue'
 import SupportIcon from './icons/IconSupport.vue'
 
+// エディタで開く機能は開発サーバーにしか無いため、ビルドした画面ではファイル名だけを見せる
+const isDevServer = import.meta.env.DEV
 const openReadmeInEditor = () => fetch('/__open-in-editor?file=README.md')
 </script>
 
@@ -44,8 +46,9 @@ const openReadmeInEditor = () => fetch('/__open-in-editor?file=README.md')
     <br />
 
     More instructions are available in
-    <a href="javascript:void(0)" @click="openReadmeInEditor"><code>README.md</code></a
-    >.
+    <button v-if="isDevServer" type="button" @click="openReadmeInEditor">
+      <code>README.md</code></button
+    ><code v-else>README.md</code>.
   </WelcomeItem>
 
   <WelcomeItem>
